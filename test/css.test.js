@@ -58,6 +58,33 @@ test("buildCss reflects custom dimensions", () => {
   assert.match(css, /min\(80vh, calc\(100vh - 96px\)\)/);
 });
 
+test("resolveConfig clamps tintAlpha", () => {
+  assert.equal(resolveConfig({ tintAlpha: 5 }).tintAlpha, 0.4);
+  assert.equal(resolveConfig({ tintAlpha: -1 }).tintAlpha, 0);
+  assert.equal(resolveConfig({ tintAlpha: "wide" }).tintAlpha, DEFAULT_CONFIG.tintAlpha);
+});
+
+test("buildCss tints provider groups by default", () => {
+  const css = buildCss();
+  assert.match(css, /\[data-menu-group\]\{box-sizing:border-box!important;padding:/);
+  assert.match(css, /\[data-menu-group\]\+\[data-menu-group\]\{margin-top:8px!important\}/);
+  assert.match(css, /\[data-menu-group\]:nth-of-type\(6n\+1\),.dsh-peakrate-ms-groups \.dsh-peakrate-ms-group:nth-child\(6n\+1\)\{--mg-card-bg:rgba\(59, 130, 246, 0\.08\);--mg-card-border:rgba\(59, 130, 246, 0\.2\);--mg-card-hover:rgba\(59, 130, 246, 0\.236\)\}/);
+  assert.match(css, /\[data-menu-group\]:nth-of-type\(6n\+6\),.dsh-peakrate-ms-groups \.dsh-peakrate-ms-group:nth-child\(6n\+6\)\{--mg-card-bg:rgba\(6, 182, 212, 0\.08\)/);
+  assert.match(css, /\.dsh-peakrate-ms-groups \.dsh-peakrate-ms-group\{box-sizing:border-box!important;padding:/);
+});
+
+test("buildCss reflects tintAlpha in the provider card palette", () => {
+  const css = buildCss({ tintAlpha: 0.2 });
+  assert.match(css, /--mg-card-bg:rgba\(59, 130, 246, 0\.2\)/);
+  assert.match(css, /--mg-card-border:rgba\(59, 130, 246, 0\.5\)/);
+});
+
+test("buildCss can disable provider tints", () => {
+  const css = buildCss({ tintProviders: false });
+  assert.doesNotMatch(css, /--mg-card-bg/);
+  assert.doesNotMatch(css, /margin-top:8px!important/);
+});
+
 function makeCtx() {
   let handler = null;
   return {

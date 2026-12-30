@@ -1,17 +1,19 @@
 {
   "name": "dsh-model-grid",
-  "version": "1.0.0",
-  "description": "Turn the DeepSeek Harness composer model picker into a responsive card grid, grouped by provider. Host-only, no client bundle rebuild.",
+  "version": "1.3.0",
+  "description": "Turn the DeepSeek Harness composer model picker into a responsive card grid, grouped by provider, with per-provider card colors, collapsible groups, and a built-in settings section.",
   "type": "module",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
     "./css": "./css.js",
+    "./client": "./client.js",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
     "css.js",
+    "client.js",
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
@@ -47,6 +49,10 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
     },
     "compatibility": {
       "dshReleases": {
